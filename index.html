@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heirloom &amp; Thread | Vintage Clothing for Men and Women</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,900;1,600&amp;family=Libre+Baskerville:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="notice">Free shipping over ₹2,999. Use code VINTAGE10 for 10% off your first order.</p>
+
+<header class="site-header">
+  <a class="logo" href="#top">Heirloom &amp; Thread<small>Tailors and outfitters since 1952</small></a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#coupons">Coupons</a>
+    <a href="#policy">Exchange policy</a>
+    <button class="btn-link" id="loginBtn">Log in</button>
+    <button class="btn-cart" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+  </section>
+
+  <section id="shop" class="section">
+    <h2>The collection</h2>
+    <div class="filters" role="group" aria-label="Filter by department">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="men">Gentlemen</button>
+      <button class="chip" data-filter="women">Ladies</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="coupons" class="section">
+    <h2>Coupon codes</h2>
+    <div class="coupons">
+      <div class="coupon"><strong>VINTAGE10</strong><span>10% off any order</span></div>
+      <div class="coupon"><strong>FLAT300</strong><span>₹300 off orders above ₹2,000</span></div>
+      <div class="coupon"><strong>HERITAGE20</strong><span>20% off orders above ₹5,000</span></div>
+    </div>
+    <p class="muted">Enter a code in your cart. One code per order.</p>
+  </section>
+
+  <section id="policy" class="section">
+    <h2>Exchange policy</h2>
+    <div class="policy">
+      <article>
+        <h3>15 days to exchange</h3>
+        <p>Exchange any item within 15 days of delivery for a different size or colour.</p>
+      </article>
+      <article>
+        <h3>Condition</h3>
+        <p>Items must be unworn, unwashed and carry the original Heirloom &amp; Thread tag.</p>
+      </article>
+      <article>
+        <h3>How it works</h3>
+        <ol>
+          <li>Log in and open your order.</li>
+          <li>Choose “Request exchange” and pick the new size.</li>
+          <li>We collect the parcel and send the replacement in 3 to 5 days.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Not exchangeable</h3>
+        <p>Scarves and caps (for hygiene), and items bought with a final-sale tag. If the size you want is out of stock, you receive store credit.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Heirloom &amp; Thread · 12 Mill Road, Rajpura · hello@heirloomthread.example</p>
+  <p class="muted">Demo project for classroom use. No real payments are processed.</p>
+</footer>
+
+<!-- Cart -->
+<dialog id="cartDialog" aria-labelledby="cartTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="cartTitle">Your basket</h2>
+  <div id="cartItems"></div>
+  <div class="coupon-row">
+    <input id="couponInput" type="text" placeholder="Coupon code" aria-label="Coupon code">
+    <button class="btn small" id="applyCoupon">Apply</button>
+  </div>
+  <p id="couponMsg" class="msg" role="status"></p>
+  <dl class="totals">
+    <dt>Subtotal</dt><dd id="subTotal">₹0</dd>
+    <dt>Discount</dt><dd id="discTotal">₹0</dd>
+    <dt>Shipping</dt><dd id="shipTotal">₹0</dd>
+    <dt class="grand">Total</dt><dd class="grand" id="grandTotal">₹0</dd>
+  </dl>
+  <button class="btn full" id="checkoutBtn">Proceed to payment</button>
+</dialog>
+
+<!-- Login -->
+<dialog id="loginDialog" aria-labelledby="loginTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="loginTitle">Log in</h2>
+  <form id="loginForm">
+    <label id="nameWrap" hidden="">Full name<input id="nameInput" type="text" autocomplete="name"></label>
+    <label>Email<input id="emailInput" type="email" required="" autocomplete="email"></label>
+    <label>Password<input id="passInput" type="password" required="" minlength="6" autocomplete="current-password"></label>
+    <p id="loginMsg" class="msg" role="status"></p>
+    <button class="btn full" type="submit" id="loginSubmit">Log in</button>
+  </form>
+  <p class="switch"><span id="switchText">New customer?</span> <button class="btn-link" id="switchBtn">Create an account</button></p>
+</dialog>
+
+<!-- Payment -->
+<dialog id="payDialog" aria-labelledby="payTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="payTitle">Payment</h2>
+  <form id="payForm">
+    <p class="pay-total">Amount to pay: <strong id="payAmount">₹0</strong></p>
+    <fieldset>
+      <legend>Payment method</legend>
+      <label class="radio"><input type="radio" name="method" value="card" checked=""> Credit or debit card</label>
+      <label class="radio"><input type="radio" name="method" value="upi"> UPI</label>
+      <label class="radio"><input type="radio" name="method" value="cod"> Cash on delivery</label>
+    </fieldset>
+    <div class="pay-fields" id="cardFields">
+      <label>Name on card<input type="text" placeholder="As printed on the card"></label>
+      <label>Card number<input type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456"></label>
+      <div class="two">
+        <label>Expiry<input type="text" placeholder="MM/YY" maxlength="5"></label>
+        <label>CVV<input type="password" maxlength="3" placeholder="123"></label>
+      </div>
+    </div>
+    <div class="pay-fields" id="upiFields" hidden="">
+      <label>UPI ID<input type="text" placeholder="name@bank"></label>
+    </div>
+    <p class="muted" id="codNote" hidden="">Pay in cash when your parcel arrives. A ₹50 handling fee applies.</p>
+    <button class="btn full" type="submit">Pay now</button>
+  </form>
+  <div id="success" hidden="">
+    <h3>Order confirmed</h3>
+    <p>Thank you, <span id="buyer"></span>. Your order <strong id="orderId"></strong> is being packed.</p>
+    <button class="btn full" data-close="">Continue shopping</button>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+
+
+</body></html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heirloom &amp; Thread | Vintage Clothing for Men and Women</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,900;1,600&amp;family=Libre+Baskerville:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="notice">Free shipping over ₹2,999. Use code VINTAGE10 for 10% off your first order.</p>
+
+<header class="site-header">
+  <a class="logo" href="#top">Heirloom &amp; Thread<small>Tailors and outfitters since 1952</small></a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#coupons">Coupons</a>
+    <a href="#policy">Exchange policy</a>
+    <button class="btn-link" id="loginBtn">Log in</button>
+    <button class="btn-cart" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+  </section>
+
+  <section id="shop" class="section">
+    <h2>The collection</h2>
+    <div class="filters" role="group" aria-label="Filter by department">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="men">Gentlemen</button>
+      <button class="chip" data-filter="women">Ladies</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="coupons" class="section">
+    <h2>Coupon codes</h2>
+    <div class="coupons">
+      <div class="coupon"><strong>VINTAGE10</strong><span>10% off any order</span></div>
+      <div class="coupon"><strong>FLAT300</strong><span>₹300 off orders above ₹2,000</span></div>
+      <div class="coupon"><strong>HERITAGE20</strong><span>20% off orders above ₹5,000</span></div>
+    </div>
+    <p class="muted">Enter a code in your cart. One code per order.</p>
+  </section>
+
+  <section id="policy" class="section">
+    <h2>Exchange policy</h2>
+    <div class="policy">
+      <article>
+        <h3>15 days to exchange</h3>
+        <p>Exchange any item within 15 days of delivery for a different size or colour.</p>
+      </article>
+      <article>
+        <h3>Condition</h3>
+        <p>Items must be unworn, unwashed and carry the original Heirloom &amp; Thread tag.</p>
+      </article>
+      <article>
+        <h3>How it works</h3>
+        <ol>
+          <li>Log in and open your order.</li>
+          <li>Choose “Request exchange” and pick the new size.</li>
+          <li>We collect the parcel and send the replacement in 3 to 5 days.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Not exchangeable</h3>
+        <p>Scarves and caps (for hygiene), and items bought with a final-sale tag. If the size you want is out of stock, you receive store credit.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Heirloom &amp; Thread · 12 Mill Road, Rajpura · hello@heirloomthread.example</p>
+  <p class="muted">Demo project for classroom use. No real payments are processed.</p>
+</footer>
+
+<!-- Cart -->
+<dialog id="cartDialog" aria-labelledby="cartTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="cartTitle">Your basket</h2>
+  <div id="cartItems"></div>
+  <div class="coupon-row">
+    <input id="couponInput" type="text" placeholder="Coupon code" aria-label="Coupon code">
+    <button class="btn small" id="applyCoupon">Apply</button>
+  </div>
+  <p id="couponMsg" class="msg" role="status"></p>
+  <dl class="totals">
+    <dt>Subtotal</dt><dd id="subTotal">₹0</dd>
+    <dt>Discount</dt><dd id="discTotal">₹0</dd>
+    <dt>Shipping</dt><dd id="shipTotal">₹0</dd>
+    <dt class="grand">Total</dt><dd class="grand" id="grandTotal">₹0</dd>
+  </dl>
+  <button class="btn full" id="checkoutBtn">Proceed to payment</button>
+</dialog>
+
+<!-- Login -->
+<dialog id="loginDialog" aria-labelledby="loginTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="loginTitle">Log in</h2>
+  <form id="loginForm">
+    <label id="nameWrap" hidden="">Full name<input id="nameInput" type="text" autocomplete="name"></label>
+    <label>Email<input id="emailInput" type="email" required="" autocomplete="email"></label>
+    <label>Password<input id="passInput" type="password" required="" minlength="6" autocomplete="current-password"></label>
+    <p id="loginMsg" class="msg" role="status"></p>
+    <button class="btn full" type="submit" id="loginSubmit">Log in</button>
+  </form>
+  <p class="switch"><span id="switchText">New customer?</span> <button class="btn-link" id="switchBtn">Create an account</button></p>
+</dialog>
+
+<!-- Payment -->
+<dialog id="payDialog" aria-labelledby="payTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="payTitle">Payment</h2>
+  <form id="payForm">
+    <p class="pay-total">Amount to pay: <strong id="payAmount">₹0</strong></p>
+    <fieldset>
+      <legend>Payment method</legend>
+      <label class="radio"><input type="radio" name="method" value="card" checked=""> Credit or debit card</label>
+      <label class="radio"><input type="radio" name="method" value="upi"> UPI</label>
+      <label class="radio"><input type="radio" name="method" value="cod"> Cash on delivery</label>
+    </fieldset>
+    <div class="pay-fields" id="cardFields">
+      <label>Name on card<input type="text" placeholder="As printed on the card"></label>
+      <label>Card number<input type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456"></label>
+      <div class="two">
+        <label>Expiry<input type="text" placeholder="MM/YY" maxlength="5"></label>
+        <label>CVV<input type="password" maxlength="3" placeholder="123"></label>
+      </div>
+    </div>
+    <div class="pay-fields" id="upiFields" hidden="">
+      <label>UPI ID<input type="text" placeholder="name@bank"></label>
+    </div>
+    <p class="muted" id="codNote" hidden="">Pay in cash when your parcel arrives. A ₹50 handling fee applies.</p>
+    <button class="btn full" type="submit">Pay now</button>
+  </form>
+  <div id="success" hidden="">
+    <h3>Order confirmed</h3>
+    <p>Thank you, <span id="buyer"></span>. Your order <strong id="orderId"></strong> is being packed.</p>
+    <button class="btn full" data-close="">Continue shopping</button>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+
+
+</body>
+<p class="notice">Free shipping over ₹2,999. Use code VINTAGE10 for 10% off your first order.</p>
+<header class="site-header">
+  <a class="logo" href="#top">Heirloom &amp; Thread<small>Tailors and outfitters since 1952</small></a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#coupons">Coupons</a>
+    <a href="#policy">Exchange policy</a>
+    <button class="btn-link" id="loginBtn">Log in</button>
+    <button class="btn-cart" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+  </section>
+
+  <section id="shop" class="section">
+    <h2>The collection</h2>
+    <div class="filters" role="group" aria-label="Filter by department">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="men">Gentlemen</button>
+      <button class="chip" data-filter="women">Ladies</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="coupons" class="section">
+    <h2>Coupon codes</h2>
+    <div class="coupons">
+      <div class="coupon"><strong>VINTAGE10</strong><span>10% off any order</span></div>
+      <div class="coupon"><strong>FLAT300</strong><span>₹300 off orders above ₹2,000</span></div>
+      <div class="coupon"><strong>HERITAGE20</strong><span>20% off orders above ₹5,000</span></div>
+    </div>
+    <p class="muted">Enter a code in your cart. One code per order.</p>
+  </section>
+
+  <section id="policy" class="section">
+    <h2>Exchange policy</h2>
+    <div class="policy">
+      <article>
+        <h3>15 days to exchange</h3>
+        <p>Exchange any item within 15 days of delivery for a different size or colour.</p>
+      </article>
+      <article>
+        <h3>Condition</h3>
+        <p>Items must be unworn, unwashed and carry the original Heirloom &amp; Thread tag.</p>
+      </article>
+      <article>
+        <h3>How it works</h3>
+        <ol>
+          <li>Log in and open your order.</li>
+          <li>Choose “Request exchange” and pick the new size.</li>
+          <li>We collect the parcel and send the replacement in 3 to 5 days.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Not exchangeable</h3>
+        <p>Scarves and caps (for hygiene), and items bought with a final-sale tag. If the size you want is out of stock, you receive store credit.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<section class="hero">
+    <div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+  </section>
+<div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+<h1>Dressed in yesterday,<br>ready for today.</h1>
+<p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+<a class="btn" href="#shop">Browse the collection</a>
+<div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+<section class="hero">
+    <div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+  </section>
+<section id="shop" class="section">
+    <h2>The collection</h2>
+    <div class="filters" role="group" aria-label="Filter by department">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="men">Gentlemen</button>
+      <button class="chip" data-filter="women">Ladies</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+<section id="coupons" class="section">
+    <h2>Coupon codes</h2>
+    <div class="coupons">
+      <div class="coupon"><strong>VINTAGE10</strong><span>10% off any order</span></div>
+      <div class="coupon"><strong>FLAT300</strong><span>₹300 off orders above ₹2,000</span></div>
+      <div class="coupon"><strong>HERITAGE20</strong><span>20% off orders above ₹5,000</span></div>
+    </div>
+    <p class="muted">Enter a code in your cart. One code per order.</p>
+  </section>
+<section id="policy" class="section">
+    <h2>Exchange policy</h2>
+    <div class="policy">
+      <article>
+        <h3>15 days to exchange</h3>
+        <p>Exchange any item within 15 days of delivery for a different size or colour.</p>
+      </article>
+      <article>
+        <h3>Condition</h3>
+        <p>Items must be unworn, unwashed and carry the original Heirloom &amp; Thread tag.</p>
+      </article>
+      <article>
+        <h3>How it works</h3>
+        <ol>
+          <li>Log in and open your order.</li>
+          <li>Choose “Request exchange” and pick the new size.</li>
+          <li>We collect the parcel and send the replacement in 3 to 5 days.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Not exchangeable</h3>
+        <p>Scarves and caps (for hygiene), and items bought with a final-sale tag. If the size you want is out of stock, you receive store credit.</p>
+      </article>
+    </div>
+  </section>
+<main id="top">
+  <section class="hero">
+    <div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+  </section>
+
+  <section id="shop" class="section">
+    <h2>The collection</h2>
+    <div class="filters" role="group" aria-label="Filter by department">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="men">Gentlemen</button>
+      <button class="chip" data-filter="women">Ladies</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="coupons" class="section">
+    <h2>Coupon codes</h2>
+    <div class="coupons">
+      <div class="coupon"><strong>VINTAGE10</strong><span>10% off any order</span></div>
+      <div class="coupon"><strong>FLAT300</strong><span>₹300 off orders above ₹2,000</span></div>
+      <div class="coupon"><strong>HERITAGE20</strong><span>20% off orders above ₹5,000</span></div>
+    </div>
+    <p class="muted">Enter a code in your cart. One code per order.</p>
+  </section>
+
+  <section id="policy" class="section">
+    <h2>Exchange policy</h2>
+    <div class="policy">
+      <article>
+        <h3>15 days to exchange</h3>
+        <p>Exchange any item within 15 days of delivery for a different size or colour.</p>
+      </article>
+      <article>
+        <h3>Condition</h3>
+        <p>Items must be unworn, unwashed and carry the original Heirloom &amp; Thread tag.</p>
+      </article>
+      <article>
+        <h3>How it works</h3>
+        <ol>
+          <li>Log in and open your order.</li>
+          <li>Choose “Request exchange” and pick the new size.</li>
+          <li>We collect the parcel and send the replacement in 3 to 5 days.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Not exchangeable</h3>
+        <p>Scarves and caps (for hygiene), and items bought with a final-sale tag. If the size you want is out of stock, you receive store credit.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Heirloom &amp; Thread · 12 Mill Road, Rajpura · hello@heirloomthread.example</p>
+  <p class="muted">Demo project for classroom use. No real payments are processed.</p>
+</footer>
+<!-- Cart -->
+<dialog id="cartDialog" aria-labelledby="cartTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="cartTitle">Your basket</h2>
+  <div id="cartItems"></div>
+  <div class="coupon-row">
+    <input id="couponInput" type="text" placeholder="Coupon code" aria-label="Coupon code">
+    <button class="btn small" id="applyCoupon">Apply</button>
+  </div>
+  <p id="couponMsg" class="msg" role="status"></p>
+  <dl class="totals">
+    <dt>Subtotal</dt><dd id="subTotal">₹0</dd>
+    <dt>Discount</dt><dd id="discTotal">₹0</dd>
+    <dt>Shipping</dt><dd id="shipTotal">₹0</dd>
+    <dt class="grand">Total</dt><dd class="grand" id="grandTotal">₹0</dd>
+  </dl>
+  <button class="btn full" id="checkoutBtn">Proceed to payment</button>
+</dialog>
+<!-- Login -->
+<dialog id="loginDialog" aria-labelledby="loginTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="loginTitle">Log in</h2>
+  <form id="loginForm">
+    <label id="nameWrap" hidden="">Full name<input id="nameInput" type="text" autocomplete="name"></label>
+    <label>Email<input id="emailInput" type="email" required="" autocomplete="email"></label>
+    <label>Password<input id="passInput" type="password" required="" minlength="6" autocomplete="current-password"></label>
+    <p id="loginMsg" class="msg" role="status"></p>
+    <button class="btn full" type="submit" id="loginSubmit">Log in</button>
+  </form>
+  <p class="switch"><span id="switchText">New customer?</span> <button class="btn-link" id="switchBtn">Create an account</button></p>
+</dialog>
+<!-- Payment -->
+<dialog id="payDialog" aria-labelledby="payTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="payTitle">Payment</h2>
+  <form id="payForm">
+    <p class="pay-total">Amount to pay: <strong id="payAmount">₹0</strong></p>
+    <fieldset>
+      <legend>Payment method</legend>
+      <label class="radio"><input type="radio" name="method" value="card" checked=""> Credit or debit card</label>
+      <label class="radio"><input type="radio" name="method" value="upi"> UPI</label>
+      <label class="radio"><input type="radio" name="method" value="cod"> Cash on delivery</label>
+    </fieldset>
+    <div class="pay-fields" id="cardFields">
+      <label>Name on card<input type="text" placeholder="As printed on the card"></label>
+      <label>Card number<input type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456"></label>
+      <div class="two">
+        <label>Expiry<input type="text" placeholder="MM/YY" maxlength="5"></label>
+        <label>CVV<input type="password" maxlength="3" placeholder="123"></label>
+      </div>
+    </div>
+    <div class="pay-fields" id="upiFields" hidden="">
+      <label>UPI ID<input type="text" placeholder="name@bank"></label>
+    </div>
+    <p class="muted" id="codNote" hidden="">Pay in cash when your parcel arrives. A ₹50 handling fee applies.</p>
+    <button class="btn full" type="submit">Pay now</button>
+  </form>
+  <div id="success" hidden="">
+    <h3>Order confirmed</h3>
+    <p>Thank you, <span id="buyer"></span>. Your order <strong id="orderId"></strong> is being packed.</p>
+    <button class="btn full" data-close="">Continue shopping</button>
+  </div>
+</dialog>
+<script src="script.js"></script>
+<body>
+
+<p class="notice">Free shipping over ₹2,999. Use code VINTAGE10 for 10% off your first order.</p>
+
+<header class="site-header">
+  <a class="logo" href="#top">Heirloom &amp; Thread<small>Tailors and outfitters since 1952</small></a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#coupons">Coupons</a>
+    <a href="#policy">Exchange policy</a>
+    <button class="btn-link" id="loginBtn">Log in</button>
+    <button class="btn-cart" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+  </section>
+
+  <section id="shop" class="section">
+    <h2>The collection</h2>
+    <div class="filters" role="group" aria-label="Filter by department">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="men">Gentlemen</button>
+      <button class="chip" data-filter="women">Ladies</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="coupons" class="section">
+    <h2>Coupon codes</h2>
+    <div class="coupons">
+      <div class="coupon"><strong>VINTAGE10</strong><span>10% off any order</span></div>
+      <div class="coupon"><strong>FLAT300</strong><span>₹300 off orders above ₹2,000</span></div>
+      <div class="coupon"><strong>HERITAGE20</strong><span>20% off orders above ₹5,000</span></div>
+    </div>
+    <p class="muted">Enter a code in your cart. One code per order.</p>
+  </section>
+
+  <section id="policy" class="section">
+    <h2>Exchange policy</h2>
+    <div class="policy">
+      <article>
+        <h3>15 days to exchange</h3>
+        <p>Exchange any item within 15 days of delivery for a different size or colour.</p>
+      </article>
+      <article>
+        <h3>Condition</h3>
+        <p>Items must be unworn, unwashed and carry the original Heirloom &amp; Thread tag.</p>
+      </article>
+      <article>
+        <h3>How it works</h3>
+        <ol>
+          <li>Log in and open your order.</li>
+          <li>Choose “Request exchange” and pick the new size.</li>
+          <li>We collect the parcel and send the replacement in 3 to 5 days.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Not exchangeable</h3>
+        <p>Scarves and caps (for hygiene), and items bought with a final-sale tag. If the size you want is out of stock, you receive store credit.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Heirloom &amp; Thread · 12 Mill Road, Rajpura · hello@heirloomthread.example</p>
+  <p class="muted">Demo project for classroom use. No real payments are processed.</p>
+</footer>
+
+<!-- Cart -->
+<dialog id="cartDialog" aria-labelledby="cartTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="cartTitle">Your basket</h2>
+  <div id="cartItems"></div>
+  <div class="coupon-row">
+    <input id="couponInput" type="text" placeholder="Coupon code" aria-label="Coupon code">
+    <button class="btn small" id="applyCoupon">Apply</button>
+  </div>
+  <p id="couponMsg" class="msg" role="status"></p>
+  <dl class="totals">
+    <dt>Subtotal</dt><dd id="subTotal">₹0</dd>
+    <dt>Discount</dt><dd id="discTotal">₹0</dd>
+    <dt>Shipping</dt><dd id="shipTotal">₹0</dd>
+    <dt class="grand">Total</dt><dd class="grand" id="grandTotal">₹0</dd>
+  </dl>
+  <button class="btn full" id="checkoutBtn">Proceed to payment</button>
+</dialog>
+
+<!-- Login -->
+<dialog id="loginDialog" aria-labelledby="loginTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="loginTitle">Log in</h2>
+  <form id="loginForm">
+    <label id="nameWrap" hidden="">Full name<input id="nameInput" type="text" autocomplete="name"></label>
+    <label>Email<input id="emailInput" type="email" required="" autocomplete="email"></label>
+    <label>Password<input id="passInput" type="password" required="" minlength="6" autocomplete="current-password"></label>
+    <p id="loginMsg" class="msg" role="status"></p>
+    <button class="btn full" type="submit" id="loginSubmit">Log in</button>
+  </form>
+  <p class="switch"><span id="switchText">New customer?</span> <button class="btn-link" id="switchBtn">Create an account</button></p>
+</dialog>
+
+<!-- Payment -->
+<dialog id="payDialog" aria-labelledby="payTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="payTitle">Payment</h2>
+  <form id="payForm">
+    <p class="pay-total">Amount to pay: <strong id="payAmount">₹0</strong></p>
+    <fieldset>
+      <legend>Payment method</legend>
+      <label class="radio"><input type="radio" name="method" value="card" checked=""> Credit or debit card</label>
+      <label class="radio"><input type="radio" name="method" value="upi"> UPI</label>
+      <label class="radio"><input type="radio" name="method" value="cod"> Cash on delivery</label>
+    </fieldset>
+    <div class="pay-fields" id="cardFields">
+      <label>Name on card<input type="text" placeholder="As printed on the card"></label>
+      <label>Card number<input type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456"></label>
+      <div class="two">
+        <label>Expiry<input type="text" placeholder="MM/YY" maxlength="5"></label>
+        <label>CVV<input type="password" maxlength="3" placeholder="123"></label>
+      </div>
+    </div>
+    <div class="pay-fields" id="upiFields" hidden="">
+      <label>UPI ID<input type="text" placeholder="name@bank"></label>
+    </div>
+    <p class="muted" id="codNote" hidden="">Pay in cash when your parcel arrives. A ₹50 handling fee applies.</p>
+    <button class="btn full" type="submit">Pay now</button>
+  </form>
+  <div id="success" hidden="">
+    <h3>Order confirmed</h3>
+    <p>Thank you, <span id="buyer"></span>. Your order <strong id="orderId"></strong> is being packed.</p>
+    <button class="btn full" data-close="">Continue shopping</button>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+
+
+</body>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heirloom &amp; Thread | Vintage Clothing for Men and Women</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,900;1,600&amp;family=Libre+Baskerville:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="notice">Free shipping over ₹2,999. Use code VINTAGE10 for 10% off your first order.</p>
+
+<header class="site-header">
+  <a class="logo" href="#top">Heirloom &amp; Thread<small>Tailors and outfitters since 1952</small></a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#coupons">Coupons</a>
+    <a href="#policy">Exchange policy</a>
+    <button class="btn-link" id="loginBtn">Log in</button>
+    <button class="btn-cart" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="sign">
+      <h1>Dressed in yesterday,<br>ready for today.</h1>
+      <p>Hand-picked tweed, wool and cotton for gentlemen and ladies, restored and pressed in our workshop.</p>
+      <a class="btn" href="#shop">Browse the collection</a>
+    </div>
+  </section>
+
+  <section id="shop" class="section">
+    <h2>The collection</h2>
+    <div class="filters" role="group" aria-label="Filter by department">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="men">Gentlemen</button>
+      <button class="chip" data-filter="women">Ladies</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="coupons" class="section">
+    <h2>Coupon codes</h2>
+    <div class="coupons">
+      <div class="coupon"><strong>VINTAGE10</strong><span>10% off any order</span></div>
+      <div class="coupon"><strong>FLAT300</strong><span>₹300 off orders above ₹2,000</span></div>
+      <div class="coupon"><strong>HERITAGE20</strong><span>20% off orders above ₹5,000</span></div>
+    </div>
+    <p class="muted">Enter a code in your cart. One code per order.</p>
+  </section>
+
+  <section id="policy" class="section">
+    <h2>Exchange policy</h2>
+    <div class="policy">
+      <article>
+        <h3>15 days to exchange</h3>
+        <p>Exchange any item within 15 days of delivery for a different size or colour.</p>
+      </article>
+      <article>
+        <h3>Condition</h3>
+        <p>Items must be unworn, unwashed and carry the original Heirloom &amp; Thread tag.</p>
+      </article>
+      <article>
+        <h3>How it works</h3>
+        <ol>
+          <li>Log in and open your order.</li>
+          <li>Choose “Request exchange” and pick the new size.</li>
+          <li>We collect the parcel and send the replacement in 3 to 5 days.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Not exchangeable</h3>
+        <p>Scarves and caps (for hygiene), and items bought with a final-sale tag. If the size you want is out of stock, you receive store credit.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Heirloom &amp; Thread · 12 Mill Road, Rajpura · hello@heirloomthread.example</p>
+  <p class="muted">Demo project for classroom use. No real payments are processed.</p>
+</footer>
+
+<!-- Cart -->
+<dialog id="cartDialog" aria-labelledby="cartTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="cartTitle">Your basket</h2>
+  <div id="cartItems"></div>
+  <div class="coupon-row">
+    <input id="couponInput" type="text" placeholder="Coupon code" aria-label="Coupon code">
+    <button class="btn small" id="applyCoupon">Apply</button>
+  </div>
+  <p id="couponMsg" class="msg" role="status"></p>
+  <dl class="totals">
+    <dt>Subtotal</dt><dd id="subTotal">₹0</dd>
+    <dt>Discount</dt><dd id="discTotal">₹0</dd>
+    <dt>Shipping</dt><dd id="shipTotal">₹0</dd>
+    <dt class="grand">Total</dt><dd class="grand" id="grandTotal">₹0</dd>
+  </dl>
+  <button class="btn full" id="checkoutBtn">Proceed to payment</button>
+</dialog>
+
+<!-- Login -->
+<dialog id="loginDialog" aria-labelledby="loginTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="loginTitle">Log in</h2>
+  <form id="loginForm">
+    <label id="nameWrap" hidden="">Full name<input id="nameInput" type="text" autocomplete="name"></label>
+    <label>Email<input id="emailInput" type="email" required="" autocomplete="email"></label>
+    <label>Password<input id="passInput" type="password" required="" minlength="6" autocomplete="current-password"></label>
+    <p id="loginMsg" class="msg" role="status"></p>
+    <button class="btn full" type="submit" id="loginSubmit">Log in</button>
+  </form>
+  <p class="switch"><span id="switchText">New customer?</span> <button class="btn-link" id="switchBtn">Create an account</button></p>
+</dialog>
+
+<!-- Payment -->
+<dialog id="payDialog" aria-labelledby="payTitle">
+  <button class="close" data-close="" aria-label="Close">×</button>
+  <h2 id="payTitle">Payment</h2>
+  <form id="payForm">
+    <p class="pay-total">Amount to pay: <strong id="payAmount">₹0</strong></p>
+    <fieldset>
+      <legend>Payment method</legend>
+      <label class="radio"><input type="radio" name="method" value="card" checked=""> Credit or debit card</label>
+      <label class="radio"><input type="radio" name="method" value="upi"> UPI</label>
+      <label class="radio"><input type="radio" name="method" value="cod"> Cash on delivery</label>
+    </fieldset>
+    <div class="pay-fields" id="cardFields">
+      <label>Name on card<input type="text" placeholder="As printed on the card"></label>
+      <label>Card number<input type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456"></label>
+      <div class="two">
+        <label>Expiry<input type="text" placeholder="MM/YY" maxlength="5"></label>
+        <label>CVV<input type="password" maxlength="3" placeholder="123"></label>
+      </div>
+    </div>
+    <div class="pay-fields" id="upiFields" hidden="">
+      <label>UPI ID<input type="text" placeholder="name@bank"></label>
+    </div>
+    <p class="muted" id="codNote" hidden="">Pay in cash when your parcel arrives. A ₹50 handling fee applies.</p>
+    <button class="btn full" type="submit">Pay now</button>
+  </form>
+  <div id="success" hidden="">
+    <h3>Order confirmed</h3>
+    <p>Thank you, <span id="buyer"></span>. Your order <strong id="orderId"></strong> is being packed.</p>
+    <button class="btn full" data-close="">Continue shopping</button>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+
+
+</body></html>
